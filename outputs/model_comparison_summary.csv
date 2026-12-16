@@ -1,0 +1,6 @@
+Model,Overall_Accuracy,Overall_Macro_F1,F1_SNR_-10dB,F1_SNR_0dB,F1_SNR_+18dB,Train_Time_Sec
+1D-CNN (Raw I/Q),0.8299,0.8314,0.2433,0.8653,0.9867,45.46
+Control MLP (Raw I/Q),0.2674,0.2552,0.1849,0.2601,0.2963,4.33
+Deep MLP (Features),0.8763,0.8765,0.5181,0.9575,0.976,19.8
+Random Forest (200 trees),0.858,0.8587,0.5199,0.9395,0.9787,0.96
+SVM (RBF Kernel),0.8677,0.8683,0.433,0.9575,0.9973,1.89

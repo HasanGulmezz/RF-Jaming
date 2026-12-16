@@ -1,0 +1,5786 @@
+{
+  "seeds": [
+    42,
+    123,
+    777
+  ],
+  "tuning": {
+    "cnn_weight_decay": 0.0005,
+    "rf_cfg": {
+      "max_depth": null,
+      "min_samples_leaf": 1
+    },
+    "svm_cfg": {
+      "C": 25.0,
+      "gamma": 0.25
+    },
+    "trials": {
+      "cnn": [
+        {
+          "weight_decay": 0.0,
+          "val_macro_f1": 0.8328964138599784
+        },
+        {
+          "weight_decay": 0.0001,
+          "val_macro_f1": 0.8370001434996619
+        },
+        {
+          "weight_decay": 0.0005,
+          "val_macro_f1": 0.8400765050823905
+        }
+      ],
+      "rf": [
+        {
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "val_macro_f1": 0.8590327692394665
+        },
+        {
+          "max_depth": null,
+          "min_samples_leaf": 2,
+          "val_macro_f1": 0.8577995012065633
+        },
+        {
+          "max_depth": 16,
+          "min_samples_leaf": 1,
+          "val_macro_f1": 0.8586355513129875
+        },
+        {
+          "max_depth": 16,
+          "min_samples_leaf": 2,
+          "val_macro_f1": 0.85742001559809
+        },
+        {
+          "max_depth": 24,
+          "min_samples_leaf": 1,
+          "val_macro_f1": 0.8584103305539248
+        },
+        {
+          "max_depth": 24,
+          "min_samples_leaf": 2,
+          "val_macro_f1": 0.858094712297963
+        }
+      ],
+      "svm": [
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "val_macro_f1": 0.8461861239473377
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.1,
+          "val_macro_f1": 0.8436722002807467
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.25,
+          "val_macro_f1": 0.8516796793834065
+        },
+        {
+          "C": 5.0,
+          "gamma": "scale",
+          "val_macro_f1": 0.8565762919403831
+        },
+        {
+          "C": 5.0,
+          "gamma": 0.1,
+          "val_macro_f1": 0.8544064317617599
+        },
+        {
+          "C": 5.0,
+          "gamma": 0.25,
+          "val_macro_f1": 0.8578796555212417
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "val_macro_f1": 0.8598113983541177
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.1,
+          "val_macro_f1": 0.8583916422037803
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.25,
+          "val_macro_f1": 0.8629544270641007
+        },
+        {
+          "C": 25.0,
+          "gamma": "scale",
+          "val_macro_f1": 0.8617921047639989
+        },
+        {
+          "C": 25.0,
+          "gamma": 0.1,
+          "val_macro_f1": 0.8634457450530733
+        },
+        {
+          "C": 25.0,
+          "gamma": 0.25,
+          "val_macro_f1": 0.8673330175008758
+        }
+      ]
+    }
+  },
+  "param_counts": {
+    "1D-CNN (Raw I/Q)": 40165,
+    "Control MLP (Raw I/Q)": 107269,
+    "Deep MLP (Features)": 11653,
+    "Random Forest (200 trees)": null,
+    "SVM (RBF Kernel)": null
+  },
+  "runs": {
+    "1D-CNN (Raw I/Q)": [
+      {
+        "overall_accuracy": 0.8259555555555556,
+        "overall_macro_f1": 0.826605810585735,
+        "per_class_recall": {
+          "Clean": 0.6506666666666666,
+          "Barrage": 0.8871111111111111,
+          "Single-Tone": 0.8462222222222222,
+          "Pulse": 0.8746666666666667,
+          "Chirp": 0.8711111111111111
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.3413333333333333,
+            "macro_f1": 0.29889522251277034,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.7466666666666667,
+            "recall_Single-Tone": 0.28,
+            "recall_Pulse": 0.30666666666666664,
+            "recall_Chirp": 0.37333333333333335
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.41333333333333333,
+            "macro_f1": 0.3667777314772876,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.7866666666666666,
+            "recall_Single-Tone": 0.38666666666666666,
+            "recall_Pulse": 0.48,
+            "recall_Chirp": 0.41333333333333333
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.6186666666666667,
+            "macro_f1": 0.5669080128201288,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.8933333333333333,
+            "recall_Single-Tone": 0.6933333333333334,
+            "recall_Pulse": 0.8,
+            "recall_Chirp": 0.7066666666666667
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.6693333333333333,
+            "macro_f1": 0.6162882707432873,
+            "recall_Clean": 0.02666666666666667,
+            "recall_Barrage": 0.92,
+            "recall_Single-Tone": 0.8,
+            "recall_Pulse": 0.8266666666666667,
+            "recall_Chirp": 0.7733333333333333
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.7626666666666667,
+            "macro_f1": 0.721811326199443,
+            "recall_Clean": 0.13333333333333333,
+            "recall_Barrage": 0.92,
+            "recall_Single-Tone": 0.92,
+            "recall_Pulse": 0.9066666666666666,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.8986666666666666,
+            "macro_f1": 0.8968307822819955,
+            "recall_Clean": 0.72,
+            "recall_Barrage": 0.9333333333333333,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.92,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.96,
+            "macro_f1": 0.9601002705491869,
+            "recall_Clean": 0.92,
+            "recall_Barrage": 0.96,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.9546666666666667,
+            "macro_f1": 0.9549163425840452,
+            "recall_Clean": 0.9733333333333334,
+            "recall_Barrage": 0.9066666666666666,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.9653333333333334,
+            "macro_f1": 0.9651095542144293,
+            "recall_Clean": 0.9866666666666667,
+            "recall_Barrage": 0.9066666666666666,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.9653333333333334,
+            "macro_f1": 0.9649034935942058,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.88,
+            "recall_Single-Tone": 0.96,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9626666666666667,
+            "macro_f1": 0.9623565823565924,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.88,
+            "recall_Single-Tone": 0.96,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.9626666666666667,
+            "macro_f1": 0.9622770422091943,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.88,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.9626666666666667,
+            "macro_f1": 0.9621312681404429,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.8666666666666667,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.9653333333333334,
+            "macro_f1": 0.9648895985554967,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.88,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866589575599474,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9466666666666667,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 1.0
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              732,
+              322,
+              26,
+              26,
+              19
+            ],
+            [
+              22,
+              998,
+              17,
+              51,
+              37
+            ],
+            [
+              6,
+              56,
+              952,
+              76,
+              35
+            ],
+            [
+              2,
+              50,
+              70,
+              984,
+              19
+            ],
+            [
+              0,
+              71,
+              31,
+              43,
+              980
+            ]
+          ],
+          "snr_-10": [
+            [
+              0,
+              59,
+              5,
+              8,
+              3
+            ],
+            [
+              0,
+              56,
+              4,
+              8,
+              7
+            ],
+            [
+              0,
+              27,
+              21,
+              22,
+              5
+            ],
+            [
+              0,
+              28,
+              15,
+              23,
+              9
+            ],
+            [
+              0,
+              30,
+              6,
+              11,
+              28
+            ]
+          ],
+          "snr_-4": [
+            [
+              2,
+              66,
+              2,
+              3,
+              2
+            ],
+            [
+              0,
+              69,
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              60,
+              5,
+              4
+            ],
+            [
+              1,
+              0,
+              11,
+              62,
+              1
+            ],
+            [
+              0,
+              6,
+              6,
+              5,
+              58
+            ]
+          ],
+          "snr_0": [
+            [
+              54,
+              12,
+              6,
+              1,
+              2
+            ],
+            [
+              0,
+              70,
+              0,
+              4,
+              1
+            ],
+            [
+              0,
+              0,
+              71,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              6,
+              69,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              73
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              71,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              74,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              75,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.8188444444444445,
+        "overall_macro_f1": 0.821446357509493,
+        "per_class_recall": {
+          "Clean": 0.6613333333333333,
+          "Barrage": 0.9066666666666666,
+          "Single-Tone": 0.8266666666666667,
+          "Pulse": 0.8711111111111111,
+          "Chirp": 0.8284444444444444
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.32266666666666666,
+            "macro_f1": 0.2706396761133604,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.8666666666666667,
+            "recall_Single-Tone": 0.18666666666666668,
+            "recall_Pulse": 0.29333333333333333,
+            "recall_Chirp": 0.26666666666666666
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.3973333333333333,
+            "macro_f1": 0.3558356902463037,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.88,
+            "recall_Single-Tone": 0.26666666666666666,
+            "recall_Pulse": 0.4,
+            "recall_Chirp": 0.44
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.592,
+            "macro_f1": 0.5468179144382347,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.92,
+            "recall_Single-Tone": 0.56,
+            "recall_Pulse": 0.7333333333333333,
+            "recall_Chirp": 0.7466666666666667
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.612025554015932,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.9333333333333333,
+            "recall_Single-Tone": 0.7733333333333333,
+            "recall_Pulse": 0.8,
+            "recall_Chirp": 0.8266666666666667
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.7866666666666666,
+            "macro_f1": 0.7663095952837605,
+            "recall_Clean": 0.28,
+            "recall_Barrage": 0.9466666666666667,
+            "recall_Single-Tone": 0.8933333333333333,
+            "recall_Pulse": 0.92,
+            "recall_Chirp": 0.8933333333333333
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.8853333333333333,
+            "macro_f1": 0.8826605778530642,
+            "recall_Clean": 0.68,
+            "recall_Barrage": 0.9466666666666667,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9573333333333334,
+            "macro_f1": 0.9575336558019105,
+            "recall_Clean": 0.96,
+            "recall_Barrage": 0.9333333333333333,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.92
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.952,
+            "macro_f1": 0.9514816641035413,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.8666666666666667,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.92
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.968,
+            "macro_f1": 0.9678908061413827,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9333333333333333,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.952,
+            "macro_f1": 0.9514923509230909,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.8666666666666667,
+            "recall_Single-Tone": 0.96,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.976,
+            "macro_f1": 0.9759835358918838,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.96,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.9413333333333334,
+            "macro_f1": 0.9406316608462693,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.8266666666666667,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.92
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.9653333333333334,
+            "macro_f1": 0.9651176566792887,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9066666666666666,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.968,
+            "macro_f1": 0.9678628702227334,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9333333333333333,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.92
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.952,
+            "macro_f1": 0.9518647701880345,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.88,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9066666666666666
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              744,
+              348,
+              4,
+              10,
+              19
+            ],
+            [
+              35,
+              1020,
+              5,
+              32,
+              33
+            ],
+            [
+              25,
+              81,
+              930,
+              64,
+              25
+            ],
+            [
+              0,
+              85,
+              27,
+              980,
+              33
+            ],
+            [
+              6,
+              86,
+              76,
+              25,
+              932
+            ]
+          ],
+          "snr_-10": [
+            [
+              0,
+              65,
+              1,
+              2,
+              7
+            ],
+            [
+              0,
+              65,
+              0,
+              6,
+              4
+            ],
+            [
+              0,
+              40,
+              14,
+              12,
+              9
+            ],
+            [
+              0,
+              38,
+              5,
+              22,
+              10
+            ],
+            [
+              0,
+              42,
+              0,
+              13,
+              20
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              71,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              70,
+              0,
+              3,
+              2
+            ],
+            [
+              6,
+              1,
+              58,
+              7,
+              3
+            ],
+            [
+              0,
+              3,
+              9,
+              60,
+              3
+            ],
+            [
+              2,
+              3,
+              6,
+              2,
+              62
+            ]
+          ],
+          "snr_0": [
+            [
+              51,
+              18,
+              1,
+              3,
+              2
+            ],
+            [
+              1,
+              71,
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              68,
+              4,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              72,
+              2
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              70
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              66,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              73,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              75,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              68
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.8373333333333334,
+        "overall_macro_f1": 0.8406484343390745,
+        "per_class_recall": {
+          "Clean": 0.6506666666666666,
+          "Barrage": 0.9626666666666667,
+          "Single-Tone": 0.8604444444444445,
+          "Pulse": 0.8453333333333334,
+          "Chirp": 0.8675555555555555
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.328,
+            "macro_f1": 0.2683059510505571,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.9466666666666667,
+            "recall_Single-Tone": 0.3466666666666667,
+            "recall_Pulse": 0.18666666666666668,
+            "recall_Chirp": 0.16
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.4533333333333333,
+            "macro_f1": 0.41221526675069986,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.4666666666666667,
+            "recall_Pulse": 0.3333333333333333,
+            "recall_Chirp": 0.49333333333333335
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.5946666666666667,
+            "macro_f1": 0.5484741935668925,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.68,
+            "recall_Pulse": 0.5333333333333333,
+            "recall_Chirp": 0.76
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.6986666666666667,
+            "macro_f1": 0.644820989849227,
+            "recall_Clean": 0.013333333333333334,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.8266666666666667,
+            "recall_Pulse": 0.8,
+            "recall_Chirp": 0.88
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.776,
+            "macro_f1": 0.7366908677898246,
+            "recall_Clean": 0.13333333333333333,
+            "recall_Barrage": 0.96,
+            "recall_Single-Tone": 0.92,
+            "recall_Pulse": 0.92,
+            "recall_Chirp": 0.9466666666666667
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.912,
+            "macro_f1": 0.9095487951156092,
+            "recall_Clean": 0.6666666666666666,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9733333333333334,
+            "macro_f1": 0.9733132784657956,
+            "recall_Clean": 0.96,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.976,
+            "macro_f1": 0.9759943839943841,
+            "recall_Clean": 0.9866666666666667,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.9813333333333333,
+            "macro_f1": 0.9813132784657956,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.96,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.976,
+            "macro_f1": 0.9760027102263337,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9333333333333333,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866650024021931,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.9813333333333333,
+            "macro_f1": 0.981349689489387,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.9706666666666667,
+            "macro_f1": 0.9704275561779919,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9066666666666666,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.9733333333333334,
+            "macro_f1": 0.9731915082709784,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.92,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9786666666666667,
+            "macro_f1": 0.9786431294281298,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9466666666666667,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              732,
+              376,
+              6,
+              1,
+              10
+            ],
+            [
+              22,
+              1083,
+              1,
+              5,
+              14
+            ],
+            [
+              8,
+              75,
+              968,
+              37,
+              37
+            ],
+            [
+              2,
+              97,
+              46,
+              951,
+              29
+            ],
+            [
+              2,
+              97,
+              33,
+              17,
+              976
+            ]
+          ],
+          "snr_-10": [
+            [
+              0,
+              69,
+              2,
+              0,
+              4
+            ],
+            [
+              0,
+              71,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              36,
+              26,
+              6,
+              7
+            ],
+            [
+              0,
+              43,
+              11,
+              14,
+              7
+            ],
+            [
+              0,
+              51,
+              7,
+              5,
+              12
+            ]
+          ],
+          "snr_-4": [
+            [
+              1,
+              73,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              73,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              62,
+              3,
+              6
+            ],
+            [
+              1,
+              1,
+              4,
+              60,
+              9
+            ],
+            [
+              2,
+              3,
+              3,
+              1,
+              66
+            ]
+          ],
+          "snr_0": [
+            [
+              50,
+              23,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              71,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              1,
+              73,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              73
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              71,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              73,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              74,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              74
+            ]
+          ]
+        }
+      }
+    ],
+    "Control MLP (Raw I/Q)": [
+      {
+        "overall_accuracy": 0.26151111111111114,
+        "overall_macro_f1": 0.2471396586280114,
+        "per_class_recall": {
+          "Clean": 0.5422222222222223,
+          "Barrage": 0.2088888888888889,
+          "Single-Tone": 0.16444444444444445,
+          "Pulse": 0.136,
+          "Chirp": 0.256
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.19466666666666665,
+            "macro_f1": 0.19309135898686314,
+            "recall_Clean": 0.2,
+            "recall_Barrage": 0.17333333333333334,
+            "recall_Single-Tone": 0.13333333333333333,
+            "recall_Pulse": 0.17333333333333334,
+            "recall_Chirp": 0.29333333333333333
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.18933333333333333,
+            "macro_f1": 0.18620323292431368,
+            "recall_Clean": 0.2,
+            "recall_Barrage": 0.22666666666666666,
+            "recall_Single-Tone": 0.09333333333333334,
+            "recall_Pulse": 0.18666666666666668,
+            "recall_Chirp": 0.24
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.20266666666666666,
+            "macro_f1": 0.20242117715780786,
+            "recall_Clean": 0.26666666666666666,
+            "recall_Barrage": 0.22666666666666666,
+            "recall_Single-Tone": 0.18666666666666668,
+            "recall_Pulse": 0.14666666666666667,
+            "recall_Chirp": 0.18666666666666668
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.23466666666666666,
+            "macro_f1": 0.2325811160205788,
+            "recall_Clean": 0.32,
+            "recall_Barrage": 0.22666666666666666,
+            "recall_Single-Tone": 0.17333333333333334,
+            "recall_Pulse": 0.2,
+            "recall_Chirp": 0.25333333333333335
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.22933333333333333,
+            "macro_f1": 0.2234307036122806,
+            "recall_Clean": 0.4,
+            "recall_Barrage": 0.26666666666666666,
+            "recall_Single-Tone": 0.18666666666666668,
+            "recall_Pulse": 0.10666666666666667,
+            "recall_Chirp": 0.18666666666666668
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.25333333333333335,
+            "macro_f1": 0.2403635741972383,
+            "recall_Clean": 0.52,
+            "recall_Barrage": 0.2,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.13333333333333333,
+            "recall_Chirp": 0.25333333333333335
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.272,
+            "macro_f1": 0.2502379818182652,
+            "recall_Clean": 0.5866666666666667,
+            "recall_Barrage": 0.14666666666666667,
+            "recall_Single-Tone": 0.18666666666666668,
+            "recall_Pulse": 0.10666666666666667,
+            "recall_Chirp": 0.3333333333333333
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.2826666666666667,
+            "macro_f1": 0.26586631723364124,
+            "recall_Clean": 0.5733333333333334,
+            "recall_Barrage": 0.28,
+            "recall_Single-Tone": 0.18666666666666668,
+            "recall_Pulse": 0.12,
+            "recall_Chirp": 0.25333333333333335
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.28,
+            "macro_f1": 0.256477899025684,
+            "recall_Clean": 0.6666666666666666,
+            "recall_Barrage": 0.21333333333333335,
+            "recall_Single-Tone": 0.17333333333333334,
+            "recall_Pulse": 0.13333333333333333,
+            "recall_Chirp": 0.21333333333333335
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.30133333333333334,
+            "macro_f1": 0.27196262367473445,
+            "recall_Clean": 0.72,
+            "recall_Barrage": 0.22666666666666666,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.10666666666666667,
+            "recall_Chirp": 0.29333333333333333
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.288,
+            "macro_f1": 0.2647432167980113,
+            "recall_Clean": 0.6666666666666666,
+            "recall_Barrage": 0.25333333333333335,
+            "recall_Single-Tone": 0.17333333333333334,
+            "recall_Pulse": 0.12,
+            "recall_Chirp": 0.22666666666666666
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.30666666666666664,
+            "macro_f1": 0.2789696730939081,
+            "recall_Clean": 0.7466666666666667,
+            "recall_Barrage": 0.21333333333333335,
+            "recall_Single-Tone": 0.18666666666666668,
+            "recall_Pulse": 0.10666666666666667,
+            "recall_Chirp": 0.28
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.312,
+            "macro_f1": 0.2830323135750864,
+            "recall_Clean": 0.7733333333333333,
+            "recall_Barrage": 0.21333333333333335,
+            "recall_Single-Tone": 0.18666666666666668,
+            "recall_Pulse": 0.13333333333333333,
+            "recall_Chirp": 0.25333333333333335
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.2906666666666667,
+            "macro_f1": 0.25426956797037986,
+            "recall_Clean": 0.76,
+            "recall_Barrage": 0.13333333333333333,
+            "recall_Single-Tone": 0.12,
+            "recall_Pulse": 0.14666666666666667,
+            "recall_Chirp": 0.29333333333333333
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.2853333333333333,
+            "macro_f1": 0.2542201477907405,
+            "recall_Clean": 0.7333333333333333,
+            "recall_Barrage": 0.13333333333333333,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.12,
+            "recall_Chirp": 0.28
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              610,
+              126,
+              92,
+              150,
+              147
+            ],
+            [
+              339,
+              235,
+              138,
+              206,
+              207
+            ],
+            [
+              307,
+              172,
+              185,
+              164,
+              297
+            ],
+            [
+              300,
+              273,
+              125,
+              153,
+              274
+            ],
+            [
+              302,
+              231,
+              89,
+              215,
+              288
+            ]
+          ],
+          "snr_-10": [
+            [
+              15,
+              24,
+              4,
+              14,
+              18
+            ],
+            [
+              13,
+              13,
+              13,
+              13,
+              23
+            ],
+            [
+              12,
+              22,
+              10,
+              14,
+              17
+            ],
+            [
+              13,
+              22,
+              9,
+              13,
+              18
+            ],
+            [
+              15,
+              15,
+              5,
+              18,
+              22
+            ]
+          ],
+          "snr_-4": [
+            [
+              24,
+              12,
+              10,
+              10,
+              19
+            ],
+            [
+              19,
+              17,
+              12,
+              16,
+              11
+            ],
+            [
+              16,
+              19,
+              13,
+              12,
+              15
+            ],
+            [
+              18,
+              18,
+              11,
+              15,
+              13
+            ],
+            [
+              13,
+              17,
+              10,
+              16,
+              19
+            ]
+          ],
+          "snr_0": [
+            [
+              39,
+              9,
+              8,
+              8,
+              11
+            ],
+            [
+              23,
+              15,
+              7,
+              15,
+              15
+            ],
+            [
+              17,
+              10,
+              12,
+              14,
+              22
+            ],
+            [
+              19,
+              14,
+              11,
+              10,
+              21
+            ],
+            [
+              20,
+              19,
+              4,
+              13,
+              19
+            ]
+          ],
+          "snr_+18": [
+            [
+              55,
+              3,
+              4,
+              8,
+              5
+            ],
+            [
+              28,
+              10,
+              5,
+              16,
+              16
+            ],
+            [
+              24,
+              9,
+              12,
+              8,
+              22
+            ],
+            [
+              21,
+              18,
+              6,
+              9,
+              21
+            ],
+            [
+              22,
+              16,
+              4,
+              12,
+              21
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.264,
+        "overall_macro_f1": 0.257043690701423,
+        "per_class_recall": {
+          "Clean": 0.3662222222222222,
+          "Barrage": 0.3831111111111111,
+          "Single-Tone": 0.20444444444444446,
+          "Pulse": 0.15733333333333333,
+          "Chirp": 0.2088888888888889
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.22133333333333333,
+            "macro_f1": 0.20649362966677173,
+            "recall_Clean": 0.10666666666666667,
+            "recall_Barrage": 0.48,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.2,
+            "recall_Chirp": 0.16
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.18133333333333335,
+            "macro_f1": 0.16665786350009304,
+            "recall_Clean": 0.05333333333333334,
+            "recall_Barrage": 0.4,
+            "recall_Single-Tone": 0.12,
+            "recall_Pulse": 0.14666666666666667,
+            "recall_Chirp": 0.18666666666666668
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.22933333333333333,
+            "macro_f1": 0.22066125350449967,
+            "recall_Clean": 0.21333333333333335,
+            "recall_Barrage": 0.44,
+            "recall_Single-Tone": 0.2,
+            "recall_Pulse": 0.14666666666666667,
+            "recall_Chirp": 0.14666666666666667
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.24533333333333332,
+            "macro_f1": 0.23968407047824525,
+            "recall_Clean": 0.2,
+            "recall_Barrage": 0.4266666666666667,
+            "recall_Single-Tone": 0.22666666666666666,
+            "recall_Pulse": 0.18666666666666668,
+            "recall_Chirp": 0.18666666666666668
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.25066666666666665,
+            "macro_f1": 0.24638470155961967,
+            "recall_Clean": 0.24,
+            "recall_Barrage": 0.38666666666666666,
+            "recall_Single-Tone": 0.18666666666666668,
+            "recall_Pulse": 0.26666666666666666,
+            "recall_Chirp": 0.17333333333333334
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.28,
+            "macro_f1": 0.2752532715691951,
+            "recall_Clean": 0.30666666666666664,
+            "recall_Barrage": 0.41333333333333333,
+            "recall_Single-Tone": 0.21333333333333335,
+            "recall_Pulse": 0.2,
+            "recall_Chirp": 0.26666666666666666
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.2613333333333333,
+            "macro_f1": 0.2505964550657288,
+            "recall_Clean": 0.38666666666666666,
+            "recall_Barrage": 0.38666666666666666,
+            "recall_Single-Tone": 0.2,
+            "recall_Pulse": 0.10666666666666667,
+            "recall_Chirp": 0.22666666666666666
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.29333333333333333,
+            "macro_f1": 0.2897923634247744,
+            "recall_Clean": 0.41333333333333333,
+            "recall_Barrage": 0.36,
+            "recall_Single-Tone": 0.25333333333333335,
+            "recall_Pulse": 0.22666666666666666,
+            "recall_Chirp": 0.21333333333333335
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.288,
+            "macro_f1": 0.27855097743950924,
+            "recall_Clean": 0.4266666666666667,
+            "recall_Barrage": 0.4,
+            "recall_Single-Tone": 0.18666666666666668,
+            "recall_Pulse": 0.17333333333333334,
+            "recall_Chirp": 0.25333333333333335
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.2773333333333333,
+            "macro_f1": 0.2649285252836766,
+            "recall_Clean": 0.48,
+            "recall_Barrage": 0.3333333333333333,
+            "recall_Single-Tone": 0.2,
+            "recall_Pulse": 0.12,
+            "recall_Chirp": 0.25333333333333335
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.288,
+            "macro_f1": 0.2716254668759316,
+            "recall_Clean": 0.52,
+            "recall_Barrage": 0.37333333333333335,
+            "recall_Single-Tone": 0.22666666666666666,
+            "recall_Pulse": 0.10666666666666667,
+            "recall_Chirp": 0.21333333333333335
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.2906666666666667,
+            "macro_f1": 0.2763835615517447,
+            "recall_Clean": 0.5066666666666667,
+            "recall_Barrage": 0.38666666666666666,
+            "recall_Single-Tone": 0.21333333333333335,
+            "recall_Pulse": 0.12,
+            "recall_Chirp": 0.22666666666666666
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.288,
+            "macro_f1": 0.2716573001603587,
+            "recall_Clean": 0.5866666666666667,
+            "recall_Barrage": 0.29333333333333333,
+            "recall_Single-Tone": 0.24,
+            "recall_Pulse": 0.12,
+            "recall_Chirp": 0.2
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.2906666666666667,
+            "macro_f1": 0.2762002083290161,
+            "recall_Clean": 0.56,
+            "recall_Barrage": 0.32,
+            "recall_Single-Tone": 0.24,
+            "recall_Pulse": 0.12,
+            "recall_Chirp": 0.21333333333333335
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.27466666666666667,
+            "macro_f1": 0.260579254838638,
+            "recall_Clean": 0.49333333333333335,
+            "recall_Barrage": 0.3466666666666667,
+            "recall_Single-Tone": 0.2,
+            "recall_Pulse": 0.12,
+            "recall_Chirp": 0.21333333333333335
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              412,
+              275,
+              91,
+              161,
+              186
+            ],
+            [
+              203,
+              431,
+              120,
+              195,
+              176
+            ],
+            [
+              242,
+              313,
+              230,
+              135,
+              205
+            ],
+            [
+              265,
+              278,
+              194,
+              177,
+              211
+            ],
+            [
+              252,
+              368,
+              125,
+              145,
+              235
+            ]
+          ],
+          "snr_-10": [
+            [
+              8,
+              29,
+              8,
+              21,
+              9
+            ],
+            [
+              5,
+              36,
+              6,
+              17,
+              11
+            ],
+            [
+              7,
+              32,
+              12,
+              12,
+              12
+            ],
+            [
+              10,
+              32,
+              11,
+              15,
+              7
+            ],
+            [
+              9,
+              29,
+              5,
+              20,
+              12
+            ]
+          ],
+          "snr_-4": [
+            [
+              15,
+              22,
+              8,
+              14,
+              16
+            ],
+            [
+              12,
+              32,
+              6,
+              15,
+              10
+            ],
+            [
+              12,
+              24,
+              17,
+              10,
+              12
+            ],
+            [
+              15,
+              23,
+              10,
+              14,
+              13
+            ],
+            [
+              15,
+              30,
+              9,
+              7,
+              14
+            ]
+          ],
+          "snr_0": [
+            [
+              23,
+              21,
+              3,
+              13,
+              15
+            ],
+            [
+              10,
+              31,
+              12,
+              10,
+              12
+            ],
+            [
+              15,
+              22,
+              16,
+              9,
+              13
+            ],
+            [
+              19,
+              14,
+              12,
+              15,
+              15
+            ],
+            [
+              15,
+              23,
+              7,
+              10,
+              20
+            ]
+          ],
+          "snr_+18": [
+            [
+              37,
+              10,
+              7,
+              6,
+              15
+            ],
+            [
+              18,
+              26,
+              9,
+              11,
+              11
+            ],
+            [
+              20,
+              19,
+              15,
+              8,
+              13
+            ],
+            [
+              22,
+              17,
+              13,
+              9,
+              14
+            ],
+            [
+              21,
+              21,
+              10,
+              7,
+              16
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.2446222222222222,
+        "overall_macro_f1": 0.2402682006239157,
+        "per_class_recall": {
+          "Clean": 0.18933333333333333,
+          "Barrage": 0.3244444444444444,
+          "Single-Tone": 0.14844444444444443,
+          "Pulse": 0.2071111111111111,
+          "Chirp": 0.3537777777777778
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.216,
+            "macro_f1": 0.1958039170526339,
+            "recall_Clean": 0.013333333333333334,
+            "recall_Barrage": 0.32,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.30666666666666664,
+            "recall_Chirp": 0.28
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.21333333333333335,
+            "macro_f1": 0.1925119291100647,
+            "recall_Clean": 0.06666666666666667,
+            "recall_Barrage": 0.37333333333333335,
+            "recall_Single-Tone": 0.08,
+            "recall_Pulse": 0.2,
+            "recall_Chirp": 0.3466666666666667
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.23733333333333334,
+            "macro_f1": 0.22274978706100845,
+            "recall_Clean": 0.10666666666666667,
+            "recall_Barrage": 0.38666666666666666,
+            "recall_Single-Tone": 0.10666666666666667,
+            "recall_Pulse": 0.28,
+            "recall_Chirp": 0.30666666666666664
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.24266666666666667,
+            "macro_f1": 0.22922438038624735,
+            "recall_Clean": 0.10666666666666667,
+            "recall_Barrage": 0.4,
+            "recall_Single-Tone": 0.13333333333333333,
+            "recall_Pulse": 0.21333333333333335,
+            "recall_Chirp": 0.36
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.208,
+            "macro_f1": 0.19755423317408607,
+            "recall_Clean": 0.06666666666666667,
+            "recall_Barrage": 0.29333333333333333,
+            "recall_Single-Tone": 0.14666666666666667,
+            "recall_Pulse": 0.25333333333333335,
+            "recall_Chirp": 0.28
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.23466666666666666,
+            "macro_f1": 0.23070988062199901,
+            "recall_Clean": 0.14666666666666667,
+            "recall_Barrage": 0.24,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.24,
+            "recall_Chirp": 0.38666666666666666
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.21066666666666667,
+            "macro_f1": 0.2102567509217126,
+            "recall_Clean": 0.16,
+            "recall_Barrage": 0.25333333333333335,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.16,
+            "recall_Chirp": 0.32
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.24,
+            "macro_f1": 0.2383482264718939,
+            "recall_Clean": 0.2,
+            "recall_Barrage": 0.3333333333333333,
+            "recall_Single-Tone": 0.17333333333333334,
+            "recall_Pulse": 0.14666666666666667,
+            "recall_Chirp": 0.3466666666666667
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.256,
+            "macro_f1": 0.2509038098874818,
+            "recall_Clean": 0.25333333333333335,
+            "recall_Barrage": 0.32,
+            "recall_Single-Tone": 0.13333333333333333,
+            "recall_Pulse": 0.17333333333333334,
+            "recall_Chirp": 0.4
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.2613333333333333,
+            "macro_f1": 0.2606910922071927,
+            "recall_Clean": 0.28,
+            "recall_Barrage": 0.29333333333333333,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.2,
+            "recall_Chirp": 0.37333333333333335
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.29333333333333333,
+            "macro_f1": 0.2895675798546032,
+            "recall_Clean": 0.32,
+            "recall_Barrage": 0.38666666666666666,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.21333333333333335,
+            "recall_Chirp": 0.38666666666666666
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.25333333333333335,
+            "macro_f1": 0.2530370595582362,
+            "recall_Clean": 0.29333333333333333,
+            "recall_Barrage": 0.28,
+            "recall_Single-Tone": 0.14666666666666667,
+            "recall_Pulse": 0.18666666666666668,
+            "recall_Chirp": 0.36
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.2773333333333333,
+            "macro_f1": 0.2735375667589408,
+            "recall_Clean": 0.26666666666666666,
+            "recall_Barrage": 0.3466666666666667,
+            "recall_Single-Tone": 0.17333333333333334,
+            "recall_Pulse": 0.18666666666666668,
+            "recall_Chirp": 0.41333333333333333
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.248,
+            "macro_f1": 0.24793570904888984,
+            "recall_Clean": 0.29333333333333333,
+            "recall_Barrage": 0.24,
+            "recall_Single-Tone": 0.17333333333333334,
+            "recall_Pulse": 0.16,
+            "recall_Chirp": 0.37333333333333335
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.2773333333333333,
+            "macro_f1": 0.27322856885105085,
+            "recall_Clean": 0.26666666666666666,
+            "recall_Barrage": 0.4,
+            "recall_Single-Tone": 0.16,
+            "recall_Pulse": 0.18666666666666668,
+            "recall_Chirp": 0.37333333333333335
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              213,
+              281,
+              79,
+              241,
+              311
+            ],
+            [
+              91,
+              365,
+              112,
+              284,
+              273
+            ],
+            [
+              69,
+              320,
+              167,
+              320,
+              249
+            ],
+            [
+              163,
+              358,
+              121,
+              233,
+              250
+            ],
+            [
+              78,
+              323,
+              108,
+              218,
+              398
+            ]
+          ],
+          "snr_-10": [
+            [
+              1,
+              24,
+              5,
+              19,
+              26
+            ],
+            [
+              4,
+              24,
+              10,
+              20,
+              17
+            ],
+            [
+              1,
+              16,
+              12,
+              20,
+              26
+            ],
+            [
+              7,
+              21,
+              8,
+              23,
+              16
+            ],
+            [
+              3,
+              24,
+              13,
+              14,
+              21
+            ]
+          ],
+          "snr_-4": [
+            [
+              8,
+              19,
+              4,
+              19,
+              25
+            ],
+            [
+              6,
+              30,
+              7,
+              16,
+              16
+            ],
+            [
+              5,
+              27,
+              10,
+              21,
+              12
+            ],
+            [
+              10,
+              27,
+              6,
+              16,
+              16
+            ],
+            [
+              2,
+              31,
+              2,
+              13,
+              27
+            ]
+          ],
+          "snr_0": [
+            [
+              11,
+              26,
+              4,
+              16,
+              18
+            ],
+            [
+              8,
+              18,
+              13,
+              19,
+              17
+            ],
+            [
+              6,
+              22,
+              12,
+              18,
+              17
+            ],
+            [
+              8,
+              24,
+              7,
+              18,
+              18
+            ],
+            [
+              4,
+              23,
+              4,
+              15,
+              29
+            ]
+          ],
+          "snr_+18": [
+            [
+              20,
+              15,
+              7,
+              16,
+              17
+            ],
+            [
+              4,
+              30,
+              8,
+              18,
+              15
+            ],
+            [
+              4,
+              21,
+              12,
+              22,
+              16
+            ],
+            [
+              13,
+              24,
+              9,
+              14,
+              15
+            ],
+            [
+              8,
+              18,
+              9,
+              12,
+              28
+            ]
+          ]
+        }
+      }
+    ],
+    "Deep MLP (Features)": [
+      {
+        "overall_accuracy": 0.8714666666666666,
+        "overall_macro_f1": 0.8719890351828214,
+        "per_class_recall": {
+          "Clean": 0.7102222222222222,
+          "Barrage": 0.9324444444444444,
+          "Single-Tone": 0.9173333333333333,
+          "Pulse": 0.9013333333333333,
+          "Chirp": 0.896
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.488,
+            "macro_f1": 0.45430423261594755,
+            "recall_Clean": 0.02666666666666667,
+            "recall_Barrage": 0.7066666666666667,
+            "recall_Single-Tone": 0.6533333333333333,
+            "recall_Pulse": 0.5466666666666666,
+            "recall_Chirp": 0.5066666666666667
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.5413333333333333,
+            "macro_f1": 0.49396173563230034,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.7066666666666667,
+            "recall_Single-Tone": 0.7466666666666667,
+            "recall_Pulse": 0.6666666666666666,
+            "recall_Chirp": 0.5866666666666667
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.6426666666666667,
+            "macro_f1": 0.5880955199464819,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.88,
+            "recall_Single-Tone": 0.92,
+            "recall_Pulse": 0.6533333333333333,
+            "recall_Chirp": 0.76
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.7093333333333334,
+            "macro_f1": 0.6498289800534345,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.8933333333333333,
+            "recall_Single-Tone": 0.8933333333333333,
+            "recall_Pulse": 0.8666666666666667,
+            "recall_Chirp": 0.8933333333333333
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.8746666666666667,
+            "macro_f1": 0.8731849052573656,
+            "recall_Clean": 0.6266666666666667,
+            "recall_Barrage": 0.9466666666666667,
+            "recall_Single-Tone": 0.92,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9066666666666666
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.9573333333333334,
+            "macro_f1": 0.9575068587532634,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.8933333333333333,
+            "recall_Pulse": 0.92,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9706666666666667,
+            "macro_f1": 0.9709159647611176,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.92,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.9706666666666667,
+            "macro_f1": 0.9707567455301775,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.976,
+            "macro_f1": 0.9761560295806871,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9466666666666667
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866820978418096,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9893333333333333,
+            "macro_f1": 0.989350756329911,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.9946666666666667,
+            "macro_f1": 0.9946664296190942,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.9973333333333333,
+            "macro_f1": 0.9973332148095471,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866650118857819,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866625170694165,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.96,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 1.0
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              799,
+              305,
+              1,
+              8,
+              12
+            ],
+            [
+              8,
+              1049,
+              2,
+              24,
+              42
+            ],
+            [
+              0,
+              4,
+              1032,
+              89,
+              0
+            ],
+            [
+              3,
+              22,
+              55,
+              1014,
+              31
+            ],
+            [
+              1,
+              69,
+              10,
+              37,
+              1008
+            ]
+          ],
+          "snr_-10": [
+            [
+              2,
+              63,
+              0,
+              4,
+              6
+            ],
+            [
+              0,
+              53,
+              0,
+              6,
+              16
+            ],
+            [
+              0,
+              3,
+              49,
+              23,
+              0
+            ],
+            [
+              3,
+              9,
+              12,
+              41,
+              10
+            ],
+            [
+              1,
+              25,
+              0,
+              11,
+              38
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              67,
+              0,
+              2,
+              6
+            ],
+            [
+              0,
+              0,
+              67,
+              8,
+              0
+            ],
+            [
+              0,
+              1,
+              7,
+              65,
+              2
+            ],
+            [
+              0,
+              7,
+              0,
+              1,
+              67
+            ]
+          ],
+          "snr_0": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              67,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              69,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              73
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              72,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              75,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              73,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.8759111111111111,
+        "overall_macro_f1": 0.8759058453366915,
+        "per_class_recall": {
+          "Clean": 0.7324444444444445,
+          "Barrage": 0.92,
+          "Single-Tone": 0.9235555555555556,
+          "Pulse": 0.8826666666666667,
+          "Chirp": 0.9208888888888889
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.5226666666666666,
+            "macro_f1": 0.5091168754972271,
+            "recall_Clean": 0.2,
+            "recall_Barrage": 0.56,
+            "recall_Single-Tone": 0.76,
+            "recall_Pulse": 0.52,
+            "recall_Chirp": 0.5733333333333334
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.5573333333333333,
+            "macro_f1": 0.5123052153412685,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.6533333333333333,
+            "recall_Single-Tone": 0.8666666666666667,
+            "recall_Pulse": 0.56,
+            "recall_Chirp": 0.7066666666666667
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.6346666666666667,
+            "macro_f1": 0.5784059080533543,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.8666666666666667,
+            "recall_Single-Tone": 0.8266666666666667,
+            "recall_Pulse": 0.68,
+            "recall_Chirp": 0.8
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.704,
+            "macro_f1": 0.6423279295684813,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.92,
+            "recall_Single-Tone": 0.8666666666666667,
+            "recall_Pulse": 0.8,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.8906666666666667,
+            "macro_f1": 0.8919502918061312,
+            "recall_Clean": 0.7866666666666666,
+            "recall_Barrage": 0.9466666666666667,
+            "recall_Single-Tone": 0.8933333333333333,
+            "recall_Pulse": 0.9066666666666666,
+            "recall_Chirp": 0.92
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.9626666666666667,
+            "macro_f1": 0.962787707523843,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9333333333333333,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9653333333333334,
+            "macro_f1": 0.9655687375687376,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9333333333333333,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.9733333333333334,
+            "macro_f1": 0.9734917060555242,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9333333333333333,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.976,
+            "macro_f1": 0.9760859107854098,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.92,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.986701047921818,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9893333333333333,
+            "macro_f1": 0.9893666616001988,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.9946666666666667,
+            "macro_f1": 0.9946665481428804,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866633468623682,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.96,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9946666666666667,
+            "macro_f1": 0.9946665481428804,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              824,
+              260,
+              1,
+              14,
+              26
+            ],
+            [
+              14,
+              1035,
+              0,
+              17,
+              59
+            ],
+            [
+              0,
+              6,
+              1039,
+              76,
+              4
+            ],
+            [
+              2,
+              20,
+              79,
+              993,
+              31
+            ],
+            [
+              3,
+              51,
+              1,
+              34,
+              1036
+            ]
+          ],
+          "snr_-10": [
+            [
+              15,
+              36,
+              1,
+              7,
+              16
+            ],
+            [
+              2,
+              42,
+              0,
+              7,
+              24
+            ],
+            [
+              0,
+              2,
+              57,
+              15,
+              1
+            ],
+            [
+              0,
+              10,
+              21,
+              39,
+              5
+            ],
+            [
+              1,
+              17,
+              0,
+              14,
+              43
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              69,
+              0,
+              2,
+              4
+            ],
+            [
+              0,
+              1,
+              65,
+              9,
+              0
+            ],
+            [
+              0,
+              1,
+              11,
+              60,
+              3
+            ],
+            [
+              0,
+              4,
+              0,
+              1,
+              70
+            ]
+          ],
+          "snr_0": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              73,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              71,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              70,
+              2
+            ],
+            [
+              0,
+              1,
+              0,
+              2,
+              72
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              74,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              74,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.8750222222222223,
+        "overall_macro_f1": 0.8755813720182253,
+        "per_class_recall": {
+          "Clean": 0.7333333333333333,
+          "Barrage": 0.9466666666666667,
+          "Single-Tone": 0.8995555555555556,
+          "Pulse": 0.8826666666666667,
+          "Chirp": 0.9128888888888889
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.52,
+            "macro_f1": 0.5103816156028125,
+            "recall_Clean": 0.22666666666666666,
+            "recall_Barrage": 0.7866666666666666,
+            "recall_Single-Tone": 0.6533333333333333,
+            "recall_Pulse": 0.4666666666666667,
+            "recall_Chirp": 0.4666666666666667
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.5706666666666667,
+            "macro_f1": 0.5260796221322537,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.72,
+            "recall_Single-Tone": 0.76,
+            "recall_Pulse": 0.6533333333333333,
+            "recall_Chirp": 0.72
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.6346666666666667,
+            "macro_f1": 0.5827571704901461,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.8266666666666667,
+            "recall_Single-Tone": 0.84,
+            "recall_Pulse": 0.7066666666666667,
+            "recall_Chirp": 0.8
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.6986666666666667,
+            "macro_f1": 0.6411594181773421,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.96,
+            "recall_Single-Tone": 0.8266666666666667,
+            "recall_Pulse": 0.8266666666666667,
+            "recall_Chirp": 0.88
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.8986666666666666,
+            "macro_f1": 0.8986695143696581,
+            "recall_Clean": 0.7733333333333333,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.8533333333333334,
+            "recall_Pulse": 0.92,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.9573333333333334,
+            "macro_f1": 0.9573866834586505,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.92,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9626666666666667,
+            "macro_f1": 0.9628789672808076,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.8666666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.9733333333333334,
+            "macro_f1": 0.9734120776852915,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.8933333333333333,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.9813333333333333,
+            "macro_f1": 0.9814062819740974,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9333333333333333,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.984,
+            "macro_f1": 0.9840996840996841,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.96,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866295637901066,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.992,
+            "macro_f1": 0.991999293535853,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866090436174468,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.992,
+            "macro_f1": 0.9919815054843278,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866076908160434,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 1.0
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              825,
+              266,
+              1,
+              13,
+              20
+            ],
+            [
+              12,
+              1065,
+              0,
+              19,
+              29
+            ],
+            [
+              0,
+              3,
+              1012,
+              106,
+              4
+            ],
+            [
+              2,
+              32,
+              58,
+              993,
+              40
+            ],
+            [
+              1,
+              70,
+              0,
+              27,
+              1027
+            ]
+          ],
+          "snr_-10": [
+            [
+              17,
+              35,
+              0,
+              8,
+              15
+            ],
+            [
+              3,
+              59,
+              0,
+              6,
+              7
+            ],
+            [
+              0,
+              2,
+              49,
+              21,
+              3
+            ],
+            [
+              2,
+              13,
+              10,
+              35,
+              15
+            ],
+            [
+              0,
+              31,
+              0,
+              9,
+              35
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              72,
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              62,
+              13,
+              0
+            ],
+            [
+              0,
+              4,
+              8,
+              62,
+              1
+            ],
+            [
+              0,
+              9,
+              0,
+              0,
+              66
+            ]
+          ],
+          "snr_0": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              73,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              68,
+              7,
+              0
+            ],
+            [
+              0,
+              2,
+              3,
+              69,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              74
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              74,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              75,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              71,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ]
+          ]
+        }
+      }
+    ],
+    "Random Forest (200 trees)": [
+      {
+        "overall_accuracy": 0.8579555555555556,
+        "overall_macro_f1": 0.858709423474895,
+        "per_class_recall": {
+          "Clean": 0.7573333333333333,
+          "Barrage": 0.8791111111111111,
+          "Single-Tone": 0.8906666666666667,
+          "Pulse": 0.8844444444444445,
+          "Chirp": 0.8782222222222222
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.512,
+            "macro_f1": 0.5199455942212373,
+            "recall_Clean": 0.41333333333333333,
+            "recall_Barrage": 0.5866666666666667,
+            "recall_Single-Tone": 0.6133333333333333,
+            "recall_Pulse": 0.44,
+            "recall_Chirp": 0.5066666666666667
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.5546666666666666,
+            "macro_f1": 0.5520241091108482,
+            "recall_Clean": 0.26666666666666666,
+            "recall_Barrage": 0.56,
+            "recall_Single-Tone": 0.7733333333333333,
+            "recall_Pulse": 0.6133333333333333,
+            "recall_Chirp": 0.56
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.608,
+            "macro_f1": 0.5852672929168955,
+            "recall_Clean": 0.08,
+            "recall_Barrage": 0.64,
+            "recall_Single-Tone": 0.84,
+            "recall_Pulse": 0.72,
+            "recall_Chirp": 0.76
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.6693333333333333,
+            "macro_f1": 0.6167753418998487,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.7733333333333333,
+            "recall_Single-Tone": 0.8533333333333334,
+            "recall_Pulse": 0.8533333333333334,
+            "recall_Chirp": 0.8666666666666667
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.816,
+            "macro_f1": 0.814567425383677,
+            "recall_Clean": 0.6,
+            "recall_Barrage": 0.8266666666666667,
+            "recall_Single-Tone": 0.8133333333333334,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.88
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.9386666666666666,
+            "macro_f1": 0.9395024909967438,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.8666666666666667,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 0.9066666666666666
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9573333333333334,
+            "macro_f1": 0.9580051611911482,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.88,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9466666666666667
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.9573333333333334,
+            "macro_f1": 0.9577789775095609,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.968,
+            "macro_f1": 0.9681250322168269,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.968,
+            "macro_f1": 0.9680199283861665,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9333333333333333,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9466666666666667
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866839711394582,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866842081870304,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.984,
+            "macro_f1": 0.9840156448868882,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.984,
+            "macro_f1": 0.9839995259048552,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9786666666666667,
+            "macro_f1": 0.9786770172183706,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.96,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.9733333333333334
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              852,
+              246,
+              3,
+              8,
+              16
+            ],
+            [
+              50,
+              989,
+              3,
+              29,
+              54
+            ],
+            [
+              1,
+              2,
+              1002,
+              117,
+              3
+            ],
+            [
+              5,
+              27,
+              50,
+              995,
+              48
+            ],
+            [
+              11,
+              60,
+              14,
+              52,
+              988
+            ]
+          ],
+          "snr_-10": [
+            [
+              31,
+              33,
+              0,
+              1,
+              10
+            ],
+            [
+              6,
+              44,
+              0,
+              2,
+              23
+            ],
+            [
+              1,
+              1,
+              46,
+              24,
+              3
+            ],
+            [
+              4,
+              15,
+              10,
+              33,
+              13
+            ],
+            [
+              4,
+              23,
+              0,
+              10,
+              38
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              74,
+              1,
+              0,
+              0
+            ],
+            [
+              6,
+              58,
+              0,
+              3,
+              8
+            ],
+            [
+              0,
+              0,
+              64,
+              11,
+              0
+            ],
+            [
+              0,
+              1,
+              7,
+              64,
+              3
+            ],
+            [
+              0,
+              4,
+              0,
+              6,
+              65
+            ]
+          ],
+          "snr_0": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              73,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              65,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              71,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              6,
+              68
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              72,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              75,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              72,
+              2
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              73
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.8728888888888889,
+        "overall_macro_f1": 0.873032542645198,
+        "per_class_recall": {
+          "Clean": 0.7715555555555556,
+          "Barrage": 0.9022222222222223,
+          "Single-Tone": 0.8968888888888888,
+          "Pulse": 0.8906666666666667,
+          "Chirp": 0.9031111111111111
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.568,
+            "macro_f1": 0.5704547891434009,
+            "recall_Clean": 0.44,
+            "recall_Barrage": 0.5866666666666667,
+            "recall_Single-Tone": 0.68,
+            "recall_Pulse": 0.5733333333333334,
+            "recall_Chirp": 0.56
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.6,
+            "macro_f1": 0.5922301138374312,
+            "recall_Clean": 0.30666666666666664,
+            "recall_Barrage": 0.6666666666666666,
+            "recall_Single-Tone": 0.8,
+            "recall_Pulse": 0.5733333333333334,
+            "recall_Chirp": 0.6533333333333333
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.6453333333333333,
+            "macro_f1": 0.6206499370187009,
+            "recall_Clean": 0.13333333333333333,
+            "recall_Barrage": 0.7466666666666667,
+            "recall_Single-Tone": 0.7733333333333333,
+            "recall_Pulse": 0.7733333333333333,
+            "recall_Chirp": 0.8
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.6693333333333333,
+            "macro_f1": 0.6147009890130969,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.84,
+            "recall_Single-Tone": 0.7466666666666667,
+            "recall_Pulse": 0.8533333333333334,
+            "recall_Chirp": 0.9066666666666666
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.8506666666666667,
+            "macro_f1": 0.8505243503150506,
+            "recall_Clean": 0.7066666666666667,
+            "recall_Barrage": 0.84,
+            "recall_Single-Tone": 0.88,
+            "recall_Pulse": 0.9066666666666666,
+            "recall_Chirp": 0.92
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.9386666666666666,
+            "macro_f1": 0.939012334039331,
+            "recall_Clean": 0.9866666666666667,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.88,
+            "recall_Pulse": 0.9066666666666666,
+            "recall_Chirp": 0.9466666666666667
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9626666666666667,
+            "macro_f1": 0.9628544146516497,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.976,
+            "macro_f1": 0.976082153678693,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9466666666666667
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.9653333333333334,
+            "macro_f1": 0.965335591222456,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.984,
+            "macro_f1": 0.9839810360677534,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9866659602025198,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.9893333333333333,
+            "macro_f1": 0.9893674727358939,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.992,
+            "macro_f1": 0.9920175415203639,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.984,
+            "macro_f1": 0.9839960922553408,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.96,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9813333333333333,
+            "macro_f1": 0.9814510378535447,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9733333333333334
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              868,
+              216,
+              3,
+              13,
+              25
+            ],
+            [
+              35,
+              1015,
+              4,
+              13,
+              58
+            ],
+            [
+              1,
+              5,
+              1009,
+              101,
+              9
+            ],
+            [
+              4,
+              17,
+              66,
+              1002,
+              36
+            ],
+            [
+              12,
+              44,
+              14,
+              39,
+              1016
+            ]
+          ],
+          "snr_-10": [
+            [
+              33,
+              23,
+              1,
+              5,
+              13
+            ],
+            [
+              3,
+              44,
+              1,
+              4,
+              23
+            ],
+            [
+              1,
+              2,
+              51,
+              20,
+              1
+            ],
+            [
+              2,
+              9,
+              16,
+              43,
+              5
+            ],
+            [
+              5,
+              18,
+              1,
+              9,
+              42
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              73,
+              1,
+              1,
+              0
+            ],
+            [
+              5,
+              63,
+              0,
+              1,
+              6
+            ],
+            [
+              0,
+              1,
+              56,
+              18,
+              0
+            ],
+            [
+              0,
+              1,
+              7,
+              64,
+              3
+            ],
+            [
+              0,
+              5,
+              0,
+              2,
+              68
+            ]
+          ],
+          "snr_0": [
+            [
+              74,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              73,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              66,
+              8,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              68,
+              3
+            ],
+            [
+              0,
+              0,
+              1,
+              3,
+              71
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              73,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              74,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              73,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              73
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.8620444444444444,
+        "overall_macro_f1": 0.8628209643377895,
+        "per_class_recall": {
+          "Clean": 0.7688888888888888,
+          "Barrage": 0.8977777777777778,
+          "Single-Tone": 0.8728888888888889,
+          "Pulse": 0.8817777777777778,
+          "Chirp": 0.8888888888888888
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.52,
+            "macro_f1": 0.5238068512388563,
+            "recall_Clean": 0.4,
+            "recall_Barrage": 0.6666666666666666,
+            "recall_Single-Tone": 0.6133333333333333,
+            "recall_Pulse": 0.4533333333333333,
+            "recall_Chirp": 0.4666666666666667
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.592,
+            "macro_f1": 0.5935265850421679,
+            "recall_Clean": 0.32,
+            "recall_Barrage": 0.5733333333333334,
+            "recall_Single-Tone": 0.7333333333333333,
+            "recall_Pulse": 0.7066666666666667,
+            "recall_Chirp": 0.6266666666666667
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.6,
+            "macro_f1": 0.5836810825750908,
+            "recall_Clean": 0.10666666666666667,
+            "recall_Barrage": 0.6266666666666667,
+            "recall_Single-Tone": 0.72,
+            "recall_Pulse": 0.7733333333333333,
+            "recall_Chirp": 0.7733333333333333
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.6613333333333333,
+            "macro_f1": 0.6180506831190169,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.8133333333333334,
+            "recall_Single-Tone": 0.7866666666666666,
+            "recall_Pulse": 0.84,
+            "recall_Chirp": 0.8666666666666667
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.8586666666666667,
+            "macro_f1": 0.858189116364156,
+            "recall_Clean": 0.7066666666666667,
+            "recall_Barrage": 0.8933333333333333,
+            "recall_Single-Tone": 0.8266666666666667,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 0.92
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.9413333333333334,
+            "macro_f1": 0.9417580733752473,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.88,
+            "recall_Pulse": 0.9066666666666666,
+            "recall_Chirp": 0.9466666666666667
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9493333333333334,
+            "macro_f1": 0.9498402898364311,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.8533333333333334,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.9626666666666667,
+            "macro_f1": 0.962861671247351,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.8933333333333333,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.9653333333333334,
+            "macro_f1": 0.9654534455456115,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.92,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.9466666666666667
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.976,
+            "macro_f1": 0.976096259125981,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9733333333333334,
+            "macro_f1": 0.9733679374738976,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.9893333333333333,
+            "macro_f1": 0.9893132784657954,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.984,
+            "macro_f1": 0.9839606110830529,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.976,
+            "macro_f1": 0.9759700610186359,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9333333333333333,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9813333333333333,
+            "macro_f1": 0.9812911877339084,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 1.0
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              865,
+              228,
+              1,
+              15,
+              16
+            ],
+            [
+              59,
+              1010,
+              0,
+              19,
+              37
+            ],
+            [
+              1,
+              2,
+              982,
+              128,
+              12
+            ],
+            [
+              3,
+              23,
+              58,
+              992,
+              49
+            ],
+            [
+              8,
+              74,
+              4,
+              39,
+              1000
+            ]
+          ],
+          "snr_-10": [
+            [
+              30,
+              25,
+              0,
+              8,
+              12
+            ],
+            [
+              6,
+              50,
+              0,
+              4,
+              15
+            ],
+            [
+              1,
+              2,
+              46,
+              23,
+              3
+            ],
+            [
+              2,
+              10,
+              13,
+              34,
+              16
+            ],
+            [
+              3,
+              29,
+              0,
+              8,
+              35
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              61,
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              59,
+              16,
+              0
+            ],
+            [
+              0,
+              5,
+              4,
+              63,
+              3
+            ],
+            [
+              0,
+              9,
+              0,
+              1,
+              65
+            ]
+          ],
+          "snr_0": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              73,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              66,
+              8,
+              1
+            ],
+            [
+              0,
+              1,
+              5,
+              68,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              71
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              73,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              74,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              71,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ]
+          ]
+        }
+      }
+    ],
+    "SVM (RBF Kernel)": [
+      {
+        "overall_accuracy": 0.8750222222222223,
+        "overall_macro_f1": 0.8754494947322383,
+        "per_class_recall": {
+          "Clean": 0.7235555555555555,
+          "Barrage": 0.92,
+          "Single-Tone": 0.9208888888888889,
+          "Pulse": 0.9066666666666666,
+          "Chirp": 0.904
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.5306666666666666,
+            "macro_f1": 0.5365071808074664,
+            "recall_Clean": 0.49333333333333335,
+            "recall_Barrage": 0.5066666666666667,
+            "recall_Single-Tone": 0.6133333333333333,
+            "recall_Pulse": 0.5733333333333334,
+            "recall_Chirp": 0.4666666666666667
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.5466666666666666,
+            "macro_f1": 0.521080586080586,
+            "recall_Clean": 0.013333333333333334,
+            "recall_Barrage": 0.6133333333333333,
+            "recall_Single-Tone": 0.7733333333333333,
+            "recall_Pulse": 0.68,
+            "recall_Chirp": 0.6533333333333333
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.6533333333333333,
+            "macro_f1": 0.6027288810260947,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.88,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.72,
+            "recall_Chirp": 0.76
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.704,
+            "macro_f1": 0.6484360902939587,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.8666666666666667,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.8666666666666667,
+            "recall_Chirp": 0.88
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.8293333333333334,
+            "macro_f1": 0.8169403777853237,
+            "recall_Clean": 0.36,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.9333333333333333,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9066666666666666
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.9626666666666667,
+            "macro_f1": 0.9625147353089982,
+            "recall_Clean": 0.9866666666666667,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.8933333333333333,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9733333333333334,
+            "macro_f1": 0.9734153162646315,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.92,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.9786666666666667,
+            "macro_f1": 0.9787593686532852,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9333333333333333,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.9813333333333333,
+            "macro_f1": 0.9813969813969814,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9733333333333334
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.9893333333333333,
+            "macro_f1": 0.989330744087949,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.96,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9946666666666667,
+            "macro_f1": 0.9946665481428804,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.992,
+            "macro_f1": 0.9919998814762139,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.9973333333333333,
+            "macro_f1": 0.9973332148095471,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.9946666666666667,
+            "macro_f1": 0.9946665481428804,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9973333333333333,
+            "macro_f1": 0.9973332148095471,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 1.0,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              814,
+              295,
+              1,
+              5,
+              10
+            ],
+            [
+              32,
+              1035,
+              2,
+              21,
+              35
+            ],
+            [
+              0,
+              2,
+              1036,
+              85,
+              2
+            ],
+            [
+              11,
+              19,
+              46,
+              1020,
+              29
+            ],
+            [
+              13,
+              63,
+              9,
+              23,
+              1017
+            ]
+          ],
+          "snr_-10": [
+            [
+              37,
+              31,
+              0,
+              2,
+              5
+            ],
+            [
+              14,
+              38,
+              0,
+              6,
+              17
+            ],
+            [
+              0,
+              1,
+              46,
+              26,
+              2
+            ],
+            [
+              7,
+              6,
+              10,
+              43,
+              9
+            ],
+            [
+              7,
+              21,
+              2,
+              10,
+              35
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              65,
+              0,
+              2,
+              6
+            ],
+            [
+              0,
+              0,
+              68,
+              7,
+              0
+            ],
+            [
+              1,
+              1,
+              7,
+              65,
+              1
+            ],
+            [
+              0,
+              7,
+              1,
+              1,
+              66
+            ]
+          ],
+          "snr_0": [
+            [
+              74,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              71,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              67,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              74
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              75,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              74,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.8702222222222222,
+        "overall_macro_f1": 0.8702864460430678,
+        "per_class_recall": {
+          "Clean": 0.7324444444444445,
+          "Barrage": 0.9235555555555556,
+          "Single-Tone": 0.8986666666666666,
+          "Pulse": 0.8817777777777778,
+          "Chirp": 0.9146666666666666
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.568,
+            "macro_f1": 0.5710700743500177,
+            "recall_Clean": 0.5066666666666667,
+            "recall_Barrage": 0.5466666666666666,
+            "recall_Single-Tone": 0.72,
+            "recall_Pulse": 0.5333333333333333,
+            "recall_Chirp": 0.5333333333333333
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.536,
+            "macro_f1": 0.5013012850828351,
+            "recall_Clean": 0.04,
+            "recall_Barrage": 0.6933333333333334,
+            "recall_Single-Tone": 0.8266666666666667,
+            "recall_Pulse": 0.49333333333333335,
+            "recall_Chirp": 0.6266666666666667
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.6506666666666666,
+            "macro_f1": 0.600146114598445,
+            "recall_Clean": 0.013333333333333334,
+            "recall_Barrage": 0.84,
+            "recall_Single-Tone": 0.8133333333333334,
+            "recall_Pulse": 0.7733333333333333,
+            "recall_Chirp": 0.8133333333333334
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.6933333333333334,
+            "macro_f1": 0.6359651896356363,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.9066666666666666,
+            "recall_Single-Tone": 0.8266666666666667,
+            "recall_Pulse": 0.84,
+            "recall_Chirp": 0.8933333333333333
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.8213333333333334,
+            "macro_f1": 0.8146841126278929,
+            "recall_Clean": 0.4266666666666667,
+            "recall_Barrage": 0.9333333333333333,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.9066666666666666,
+            "recall_Chirp": 0.9333333333333333
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.936,
+            "macro_f1": 0.9359259209781495,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.88,
+            "recall_Pulse": 0.88,
+            "recall_Chirp": 0.9466666666666667
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9626666666666667,
+            "macro_f1": 0.9627376008455399,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.8933333333333333,
+            "recall_Pulse": 0.9466666666666667,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.9706666666666667,
+            "macro_f1": 0.9704768084595049,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.976,
+            "macro_f1": 0.9758043011517976,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9066666666666666,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.9813333333333333,
+            "macro_f1": 0.981349817496762,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.96,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9866666666666667,
+            "macro_f1": 0.9865921900304213,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.992,
+            "macro_f1": 0.991999293535853,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.992,
+            "macro_f1": 0.991999293535853,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.992,
+            "macro_f1": 0.991999293535853,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 0.9866666666666667,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9946666666666667,
+            "macro_f1": 0.9946657183499289,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9733333333333334,
+            "recall_Pulse": 1.0,
+            "recall_Chirp": 1.0
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              824,
+              268,
+              2,
+              10,
+              21
+            ],
+            [
+              24,
+              1039,
+              1,
+              15,
+              46
+            ],
+            [
+              2,
+              7,
+              1011,
+              84,
+              21
+            ],
+            [
+              3,
+              23,
+              75,
+              992,
+              32
+            ],
+            [
+              12,
+              49,
+              2,
+              33,
+              1029
+            ]
+          ],
+          "snr_-10": [
+            [
+              38,
+              22,
+              2,
+              6,
+              7
+            ],
+            [
+              6,
+              41,
+              0,
+              7,
+              21
+            ],
+            [
+              1,
+              3,
+              54,
+              16,
+              1
+            ],
+            [
+              2,
+              11,
+              17,
+              40,
+              5
+            ],
+            [
+              6,
+              17,
+              2,
+              10,
+              40
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              68,
+              0,
+              1,
+              4
+            ],
+            [
+              0,
+              1,
+              62,
+              12,
+              0
+            ],
+            [
+              0,
+              1,
+              8,
+              63,
+              3
+            ],
+            [
+              1,
+              4,
+              0,
+              3,
+              67
+            ]
+          ],
+          "snr_0": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              73,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              66,
+              6,
+              2
+            ],
+            [
+              0,
+              0,
+              5,
+              66,
+              4
+            ],
+            [
+              0,
+              1,
+              0,
+              3,
+              71
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              73,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              75,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ]
+          ]
+        }
+      },
+      {
+        "overall_accuracy": 0.8707555555555555,
+        "overall_macro_f1": 0.8711024684650633,
+        "per_class_recall": {
+          "Clean": 0.7253333333333334,
+          "Barrage": 0.9297777777777778,
+          "Single-Tone": 0.888,
+          "Pulse": 0.8871111111111111,
+          "Chirp": 0.9235555555555556
+        },
+        "per_snr": [
+          {
+            "snr_db": -10,
+            "accuracy": 0.5653333333333334,
+            "macro_f1": 0.5688298580244026,
+            "recall_Clean": 0.49333333333333335,
+            "recall_Barrage": 0.64,
+            "recall_Single-Tone": 0.64,
+            "recall_Pulse": 0.56,
+            "recall_Chirp": 0.49333333333333335
+          },
+          {
+            "snr_db": -8,
+            "accuracy": 0.544,
+            "macro_f1": 0.516153272262338,
+            "recall_Clean": 0.013333333333333334,
+            "recall_Barrage": 0.6,
+            "recall_Single-Tone": 0.72,
+            "recall_Pulse": 0.6533333333333333,
+            "recall_Chirp": 0.7333333333333333
+          },
+          {
+            "snr_db": -6,
+            "accuracy": 0.6186666666666667,
+            "macro_f1": 0.5703147951458725,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.8266666666666667,
+            "recall_Single-Tone": 0.7466666666666667,
+            "recall_Pulse": 0.68,
+            "recall_Chirp": 0.84
+          },
+          {
+            "snr_db": -4,
+            "accuracy": 0.7093333333333334,
+            "macro_f1": 0.6547469376501633,
+            "recall_Clean": 0.0,
+            "recall_Barrage": 0.9466666666666667,
+            "recall_Single-Tone": 0.8266666666666667,
+            "recall_Pulse": 0.8933333333333333,
+            "recall_Chirp": 0.88
+          },
+          {
+            "snr_db": -2,
+            "accuracy": 0.8106666666666666,
+            "macro_f1": 0.7992366446360302,
+            "recall_Clean": 0.37333333333333335,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.8666666666666667,
+            "recall_Pulse": 0.88,
+            "recall_Chirp": 0.96
+          },
+          {
+            "snr_db": 0,
+            "accuracy": 0.9653333333333334,
+            "macro_f1": 0.9652585254776931,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9733333333333334,
+            "recall_Single-Tone": 0.92,
+            "recall_Pulse": 0.9333333333333333,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 2,
+            "accuracy": 0.9706666666666667,
+            "macro_f1": 0.9707560903784133,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.8933333333333333,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 4,
+            "accuracy": 0.9733333333333334,
+            "macro_f1": 0.9731737045740463,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.8933333333333333,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 6,
+            "accuracy": 0.9786666666666667,
+            "macro_f1": 0.9787403279524769,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9333333333333333,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 8,
+            "accuracy": 0.9813333333333333,
+            "macro_f1": 0.9813290321356843,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9466666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 10,
+            "accuracy": 0.9893333333333333,
+            "macro_f1": 0.9893132784657954,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 12,
+            "accuracy": 0.992,
+            "macro_f1": 0.9919992840522642,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.9733333333333334,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 14,
+            "accuracy": 0.984,
+            "macro_f1": 0.9839992888572825,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 0.9866666666666667,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 0.9866666666666667
+          },
+          {
+            "snr_db": 16,
+            "accuracy": 0.9893333333333333,
+            "macro_f1": 0.9893132784657954,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 1.0
+          },
+          {
+            "snr_db": 18,
+            "accuracy": 0.9893333333333333,
+            "macro_f1": 0.9893132784657954,
+            "recall_Clean": 1.0,
+            "recall_Barrage": 1.0,
+            "recall_Single-Tone": 0.9866666666666667,
+            "recall_Pulse": 0.96,
+            "recall_Chirp": 1.0
+          }
+        ],
+        "confusion_matrices": {
+          "overall": [
+            [
+              816,
+              278,
+              2,
+              13,
+              16
+            ],
+            [
+              29,
+              1046,
+              2,
+              18,
+              30
+            ],
+            [
+              2,
+              3,
+              999,
+              110,
+              11
+            ],
+            [
+              10,
+              29,
+              52,
+              998,
+              36
+            ],
+            [
+              6,
+              63,
+              0,
+              17,
+              1039
+            ]
+          ],
+          "snr_-10": [
+            [
+              37,
+              20,
+              1,
+              6,
+              11
+            ],
+            [
+              11,
+              48,
+              1,
+              5,
+              10
+            ],
+            [
+              2,
+              0,
+              48,
+              22,
+              3
+            ],
+            [
+              4,
+              10,
+              10,
+              42,
+              9
+            ],
+            [
+              5,
+              23,
+              0,
+              10,
+              37
+            ]
+          ],
+          "snr_-4": [
+            [
+              0,
+              74,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              71,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              62,
+              12,
+              0
+            ],
+            [
+              0,
+              4,
+              2,
+              67,
+              2
+            ],
+            [
+              0,
+              9,
+              0,
+              0,
+              66
+            ]
+          ],
+          "snr_0": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              73,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              69,
+              6,
+              0
+            ],
+            [
+              0,
+              1,
+              3,
+              70,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ]
+          ],
+          "snr_+18": [
+            [
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              75,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              74,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              72,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "timings": {
+    "1D-CNN (Raw I/Q)": [
+      46.091206041164696,
+      52.45019045798108,
+      37.12591754226014
+    ],
+    "Control MLP (Raw I/Q)": [
+      4.632745124865323,
+      4.506554333027452,
+      4.456791332922876
+    ],
+    "Deep MLP (Features)": [
+      22.156928416807204,
+      21.56187670910731,
+      21.895500750280917
+    ],
+    "Random Forest (200 trees)": [
+      0.8940732502378523,
+      0.7922949171625078,
+      0.7925413749180734
+    ],
+    "SVM (RBF Kernel)": [
+      2.3426165832206607,
+      2.277699750382453,
+      2.3981360839679837
+    ]
+  },
+  "latencies_ms_per_1k": {
+    "1D-CNN (Raw I/Q)": [
+      8.895281453927359,
+      8.462118522988426,
+      8.22788890865114
+    ],
+    "Control MLP (Raw I/Q)": [
+      2.1731185416380567,
+      2.3509629898601108,
+      2.071533352136612
+    ],
+    "Deep MLP (Features)": [
+      2.022644463512633,
+      1.7921999924712713,
+      1.8761556181642745
+    ],
+    "Random Forest (200 trees)": [
+      4.6881332993507385,
+      5.002133299907049,
+      4.8033999900023145
+    ],
+    "SVM (RBF Kernel)": [
+      130.54948159390025,
+      132.19463717606334,
+      132.26380745569867
+    ]
+  },
+  "rf_feature_importances": {
+    "feature_names": [
+      "mean_power",
+      "envelope_variance",
+      "spectral_centroid",
+      "spectral_flatness",
+      "spectral_kurtosis",
+      "spectral_skewness",
+      "crest_factor",
+      "inst_freq_variance"
+    ],
+    "mean": [
+      0.21006676239802682,
+      0.12465294295692912,
+      0.07059030136761714,
+      0.10415809409598042,
+      0.14761461604762358,
+      0.18649658588989068,
+      0.07801305819898606,
+      0.07840763904494621
+    ],
+    "std": [
+      0.0014575013341505435,
+      0.0007269965569636862,
+      0.0008671252351375501,
+      0.00099490068962085,
+      0.004642815695434397,
+      0.006437701329341357,
+      0.002502959624714885,
+      0.0018645533908584508
+    ]
+  },
+  "seed42_histories": {
+    "1D-CNN (Raw I/Q)": {
+      "train_loss": [
+        0.8740309457960583,
+        0.6521029119491577,
+        0.5643777795882452,
+        0.5142519503593445,
+        0.48803159102031163,
+        0.46139476203010193,
+        0.44704624681472777,
+        0.4383372218949454,
+        0.4239845976874942,
+        0.4151452929224287,
+        0.40254876682644797,
+        0.39034500783284504,
+        0.38621170308817,
+        0.36927204305557976,
+        0.36748975031489417,
+        0.3259578004360199,
+        0.314780975262324,
+        0.3099780920210339
+      ],
+      "val_loss": [
+        0.6630513511763678,
+        0.5882328171730041,
+        0.5431869613117641,
+        0.48998202211062114,
+        0.5120077858659956,
+        0.47869501724772984,
+        0.465854587258233,
+        0.47716978773011104,
+        0.475120739253362,
+        0.48076180118454825,
+        0.45802831790712145,
+        0.487618958346049,
+        0.47898813808229235,
+        0.4998502979967329,
+        0.46230016519228617,
+        0.4700859337594774,
+        0.49046007503933375,
+        0.49260146423445805
+      ],
+      "val_acc": [
+        0.7514666666666666,
+        0.7827555555555555,
+        0.8026666666666666,
+        0.8202666666666667,
+        0.8117333333333333,
+        0.8186666666666667,
+        0.8264888888888889,
+        0.8167111111111112,
+        0.8229333333333333,
+        0.8243555555555555,
+        0.8282666666666667,
+        0.8222222222222222,
+        0.8238222222222222,
+        0.8083555555555556,
+        0.8261333333333334,
+        0.8311111111111111,
+        0.8243555555555555,
+        0.8131555555555555
+      ],
+      "val_macro_f1": [
+        0.7518685459479377,
+        0.7830968196722476,
+        0.810368953809332,
+        0.8262363898782372,
+        0.8195870833575407,
+        0.8220894176410098,
+        0.830013754734394,
+        0.8196444782050355,
+        0.8271018923411433,
+        0.8297673114737675,
+        0.829562896171937,
+        0.8255355676197927,
+        0.8280194136390662,
+        0.8097455000296252,
+        0.829230313317666,
+        0.8345024702851005,
+        0.8275727330573124,
+        0.8152476428292017
+      ]
+    },
+    "Control MLP (Raw I/Q)": {
+      "train_loss": [
+        1.3693920105797903,
+        0.7125138750439598,
+        0.5045487123330434,
+        0.4064229479335603,
+        0.34499061923254104,
+        0.2683999137401581,
+        0.2289733894461677,
+        0.21247291917119707
+      ],
+      "val_loss": [
+        1.897592770046658,
+        2.2722564343558416,
+        2.6230803124957616,
+        2.9935039468553333,
+        3.1318148136138917,
+        3.4015574540456135,
+        3.641248776075575,
+        3.828047166188558
+      ],
+      "val_acc": [
+        0.2721777777777778,
+        0.2887111111111111,
+        0.29991111111111113,
+        0.3024,
+        0.3002666666666667,
+        0.29706666666666665,
+        0.2992,
+        0.2967111111111111
+      ],
+      "val_macro_f1": [
+        0.26212946442851665,
+        0.27215346696933007,
+        0.277619978518838,
+        0.27944138751273206,
+        0.2749974009866112,
+        0.2703652858052877,
+        0.2728819682574726,
+        0.27077386647513535
+      ]
+    },
+    "Deep MLP (Features)": {
+      "train_loss": [
+        0.6204583264850435,
+        0.4247840624627613,
+        0.3958021948507854,
+        0.37891997352327617,
+        0.366724463728496,
+        0.36247391842206317,
+        0.35364103140093034,
+        0.34623145111572173,
+        0.3446462539559319,
+        0.3425710607733045,
+        0.33580930789765856,
+        0.3353586526416597,
+        0.3313747385513215,
+        0.32983676603862216,
+        0.32778662258329844,
+        0.3248161764553615,
+        0.3224515414964585,
+        0.3160874918256487,
+        0.31189929959206353,
+        0.31491184421266827,
+        0.3119054834547497,
+        0.31050727628072106,
+        0.3096612204279218,
+        0.3102404991638093,
+        0.30885592767851694,
+        0.3073368475357691,
+        0.30666216700871785,
+        0.3065411342257545,
+        0.30733712455204554,
+        0.3063677359967005,
+        0.30452836096740904,
+        0.30364193066074735,
+        0.30305403762999034,
+        0.30387703982534864,
+        0.30254815479006086,
+        0.30191761101995196,
+        0.2995414172581264,
+        0.29719846398489813,
+        0.29667066152436394,
+        0.29584187052817573
+      ],
+      "val_loss": [
+        0.43467087845802305,
+        0.39804282411469355,
+        0.38621159132851496,
+        0.3748018128077189,
+        0.37140396370887757,
+        0.367130442931917,
+        0.3623062763479021,
+        0.3580462638166216,
+        0.3531735171900855,
+        0.34715090040365854,
+        0.3495248243808746,
+        0.3495364949597253,
+        0.3394862544430627,
+        0.3418957260078854,
+        0.3449775869687398,
+        0.34115778173075784,
+        0.33984767643610636,
+        0.33178585442966885,
+        0.33064878053400254,
+        0.33286464335653515,
+        0.33230482846895854,
+        0.3311781775633494,
+        0.32508557311693825,
+        0.32761996179686653,
+        0.3253968565781911,
+        0.3232090097957187,
+        0.32128664100170135,
+        0.32260052078035145,
+        0.32889208479987253,
+        0.3212391445795695,
+        0.32305146333906387,
+        0.3192260207864973,
+        0.3218656329234441,
+        0.32289605298042295,
+        0.3206902417500814,
+        0.3221664167510139,
+        0.3170294426123301,
+        0.3154041865295834,
+        0.3177750183025996,
+        0.31747521193292405
+      ],
+      "val_acc": [
+        0.8250666666666666,
+        0.8394666666666667,
+        0.8417777777777777,
+        0.8462222222222222,
+        0.8488888888888889,
+        0.8538666666666667,
+        0.8529777777777777,
+        0.8526222222222222,
+        0.8529777777777777,
+        0.8592,
+        0.8561777777777778,
+        0.8581333333333333,
+        0.8583111111111111,
+        0.8568888888888889,
+        0.8568888888888889,
+        0.8570666666666666,
+        0.8570666666666666,
+        0.8616888888888888,
+        0.8622222222222222,
+        0.8608,
+        0.8627555555555556,
+        0.8613333333333333,
+        0.8654222222222222,
+        0.8659555555555556,
+        0.8656,
+        0.8638222222222223,
+        0.8650666666666667,
+        0.8615111111111111,
+        0.8608,
+        0.8647111111111111,
+        0.8661333333333333,
+        0.8666666666666667,
+        0.8663111111111111,
+        0.864,
+        0.8657777777777778,
+        0.8652444444444445,
+        0.8652444444444445,
+        0.8668444444444444,
+        0.8643555555555555,
+        0.8652444444444445
+      ],
+      "val_macro_f1": [
+        0.8259448190201807,
+        0.8399239319907746,
+        0.8420201090076503,
+        0.8480112201653831,
+        0.8505544529126341,
+        0.8540550528940652,
+        0.8528187226971109,
+        0.8531167202956782,
+        0.8536112086281781,
+        0.8590541498065998,
+        0.8572428202426601,
+        0.8588954109879786,
+        0.8591741843499779,
+        0.8578875050609118,
+        0.8581741852392344,
+        0.8575003506213985,
+        0.8585210760723097,
+        0.8621809474297022,
+        0.8628782966554344,
+        0.8618379347317298,
+        0.8636620108729536,
+        0.8619896225787116,
+        0.8660402091075381,
+        0.8663894194461411,
+        0.8663941021335706,
+        0.8642742457424413,
+        0.8655970472634686,
+        0.8623010693843639,
+        0.8616956514445308,
+        0.8658819133728416,
+        0.8672212092630562,
+        0.8672924489899054,
+        0.8665140756549714,
+        0.8649620351562017,
+        0.8665419785304488,
+        0.8661869334056475,
+        0.8662279265788083,
+        0.8675615070959392,
+        0.8652402846245287,
+        0.8662446387672565
+      ]
+    }
+  },
+  "leakage_ablation": {
+    "test_group_overlap_pct": 100.0,
+    "random_split_cnn_macro_f1": 0.8420439213986137,
+    "random_split_cnn_acc": 0.8391111111111111,
+    "random_split_ctrl_mlp_macro_f1": 0.793157168097191,
+    "random_split_ctrl_mlp_acc": 0.7900444444444444
+  }
+}

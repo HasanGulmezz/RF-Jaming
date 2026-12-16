@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+data/*.npz
+.DS_Store
+.ipynb_checkpoints/

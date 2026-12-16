@@ -1,0 +1,34 @@
+{
+  "n_samples": 37500,
+  "tensor_shape": [
+    2,
+    128
+  ],
+  "classes": {
+    "0": "Clean",
+    "1": "Barrage",
+    "2": "Single-Tone",
+    "3": "Pulse",
+    "4": "Chirp"
+  },
+  "snr_levels_db": [
+    -10,
+    -8,
+    -6,
+    -4,
+    -2,
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "jsr_db": 3.0,
+  "fs_hz": 10000000.0,
+  "waveforms_per_class": 500
+}
