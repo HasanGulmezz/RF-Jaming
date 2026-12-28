@@ -4,3 +4,6 @@ __pycache__/
 data/*.npz
 .DS_Store
 .ipynb_checkpoints/
+outputs/power_matched/jobs/
+outputs/power_matched/dataset.npz
+outputs/power_matched_smoke/
