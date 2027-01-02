@@ -2,9 +2,8 @@
 
 Generates synthetic tactical RF baseband I/Q frames (2x128) across five operational
 states (Clean BPSK, Barrage, Single-Tone, Pulse, Chirp) under AWGN channels with
-SNR in [-10, +18] dB (step 2 dB) and fixed JSR = +3 dB. Also provides a loader
-interface for raw Zenodo GNSS I/Q files (DOI: 10.5281/zenodo.4629684) if placed
-under ``data/zenodo/``.
+SNR in [-10, +18] dB (step 2 dB) and fixed JSR = +3 dB. All data are
+simulated; no external dataset is read.
 """
 
 from __future__ import annotations

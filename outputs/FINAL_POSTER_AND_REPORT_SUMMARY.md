@@ -1,4 +1,6 @@
 # COM4573 • Final Poster & Report Reference Summary
+> **Older results.** This file belongs to the first experiment, in which only the feature models had access to the signal power. The final report and poster use `outputs/power_matched/summary.md`.
+
 **Project:** Tactical Communication Line RF Jamming Type Classification Using Deep Neural Networks and Conventional Machine Learning  
 **Student:** Hasan Gülmez (22290085)
 
